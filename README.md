@@ -35,7 +35,7 @@ It attaches the full seat spec to the Stripe payment (bike, height, material, co
 
 Never put the secret key in the code or in GitHub.
 
-Every paid order creates a numbered Stripe invoice (with a PDF) that is emailed to the customer and listed under **Invoices** in the Stripe dashboard. Business customers can add their tax number (TRN) at checkout. Your business details, logo and invoice footer come from **Settings → Business** and **Settings → Billing → Invoices** in Stripe. Stripe only sends emails for live payments, never for test ones.
+Every paid order creates a numbered Stripe invoice, listed under **Invoices** in the Stripe dashboard. The customer is emailed links to the invoice and receipt PDFs only if **Settings → Business → Customer emails → Successful payments** is on. Business customers can add their tax number (TRN) at checkout. The logo is set in **Settings → Business → Branding** (square PNG or JPG, under 512 KB). Stripe only sends emails for live payments, never for test ones.
 
 ### Prices, shipping and countries
 

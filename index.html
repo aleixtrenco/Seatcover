@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
 <title>Seat Cover Builder</title>
 <meta name="description" content="Cactus Decal interactive rib seat cover builder — design your seat cover in 3D.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/gotham-black.otf" as="font" type="font/otf" crossorigin>
 <style>
 /* Hallmark · shape: Stage intro over an app screen (the 3D builder) · genre: atmospheric · theme: brand · redesign: full
- * paper: oklch(15% 0.01 128) · accent: oklch(76% 0.17 128) · display: Oswald · body: Inter · hero: Stage (intro), app screen (builder) · nav: logo bar, supplier mark right · footer: fact rail of four plain facts · signature: the rider's real GUTS seat cover, live in 3D, recoloured from the first screen
+ * paper: oklch(15% 0.01 128) · accent: oklch(76% 0.17 128) · display: Gotham Black · body: Gotham Black · hero: Stage (intro), app screen (builder) · nav: logo bar, supplier mark right · footer: fact rail of four plain facts · signature: the rider's real GUTS seat cover, live in 3D, recoloured from the first screen
  * axes: dark/display-condensed/chromatic-green · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: P, the intro argues "design it on your bike" only through the live seat; kept the copy to the owner's own words rather than invent a slogan */
 /* Hallmark · reworded "Customize your colors below" to "Customize your colors" · the black bar became a section head and "below" pointed at nothing */
@@ -361,8 +361,8 @@ dialog::backdrop { background: var(--color-scrim); }
         <legend>Add bump or step</legend>
         <label class="opt"><input type="radio" name="bump" value="none" checked><span>None</span></label>
         <label class="opt"><input type="radio" name="bump" value="bump"><span>Bump (not available with VS Velcro System) <span class="add" data-add="bump"></span></span></label>
-        <label class="opt"><input type="radio" name="bump" value="step05"><span>1/2″ thick step (not available with VS Velcro System) <span class="add" data-add="step"></span></span></label>
-        <label class="opt"><input type="radio" name="bump" value="step1"><span>1″ thick step (not available with VS Velcro System) <span class="add" data-add="step"></span></span></label>
+        <label class="opt"><input type="radio" name="bump" value="step05"><span>1/2" thick step (not available with VS Velcro System) <span class="add" data-add="step"></span></span></label>
+        <label class="opt"><input type="radio" name="bump" value="step1"><span>1" thick step (not available with VS Velcro System) <span class="add" data-add="step"></span></span></label>
       </fieldset>
 
       <fieldset>
@@ -631,7 +631,7 @@ const velcroTex = canvasTex(256, 256, (x, w, h) => {
   x.strokeStyle = '#2c2c2c'; x.lineWidth = 2;
   for (let i = 0; i < w; i += 6) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, h); x.stroke(); }
   x.strokeStyle = '#555'; x.lineWidth = 6; x.strokeRect(6, 6, w - 12, h - 12);
-  x.fillStyle = '#ddd'; x.font = '700 90px Oswald, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.fillStyle = '#ddd'; x.font = '700 90px "Gotham Black", sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
   x.fillText('VS', w / 2, h / 2 + 4);
 }, { srgb: true });
 
@@ -1256,7 +1256,7 @@ function snapshot() {
   renderer.render(scene, camera);
   const src = renderer.domElement, c = document.createElement('canvas'); c.width = src.width; c.height = src.height;
   const x = c.getContext('2d'); x.fillStyle = '#f1f1ef'; x.fillRect(0, 0, c.width, c.height); x.drawImage(src, 0, 0);
-  const fs = Math.round(c.width / 40); x.font = `700 ${fs}px Oswald, sans-serif`; x.fillStyle = '#111';
+  const fs = Math.round(c.width / 40); x.font = `700 ${fs}px "Gotham Black", sans-serif`; x.fillStyle = '#111';
   x.fillText(`CACTUS DECAL  ${state.make} ${state.model} ${state.year}`, fs, c.height - fs);
   return c.toDataURL('image/png');
 }
@@ -1378,7 +1378,7 @@ function bindIntro() {
 
 /* ============================ BOOT ============================ */
 readHash();
-try { await Promise.race([document.fonts.load('700 100px Oswald'), new Promise(r => setTimeout(r, 2500))]); } catch {}
+try { await Promise.race([document.fonts.load('700 100px "Gotham Black"'), new Promise(r => setTimeout(r, 2500))]); } catch {}
 const loadTex = url => { const t = new THREE.TextureLoader().load(url); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
 M.logoTop = M.logoSide = decalMat(loadTex(CONFIG.seatLogo));
 M.bikeLogo = decalMat(loadTex(CONFIG.bikeLogo));
