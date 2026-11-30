@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d09">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
 <title>Seat Cover Builder</title>
@@ -206,19 +207,87 @@ dialog::backdrop { background: var(--color-scrim); }
   .intro .lead { order: 2; }
   .intro-seat { order: 3; }
   .quick { order: 4; max-width: none; }
-  #heroStage { max-height: 44dvh; }
+  #heroStage { aspect-ratio: auto; height: calc(var(--vh, 1svh) * 30); max-height: none; }
   .intro-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-md); }
   .intro-facts li:nth-child(3) { padding-left: 0; border-left: 0; }
   .layout { grid-template-columns: minmax(0, 1fr); }
-  .viewer { height: 46dvh; z-index: var(--z-raised); border-bottom: var(--rule-hair) solid var(--color-rule); }
-  .panel { border-left: 0; padding: var(--space-md) var(--space-md) 0; }
+  .viewer { height: calc(var(--vh, 1svh) * 46); z-index: var(--z-raised); border-bottom: var(--rule-hair) solid var(--color-rule); }
+  .fitment, .product { grid-template-columns: minmax(0, 1fr); }
+  .panel { grid-template-columns: minmax(0, 1fr); border-left: 0; padding: var(--space-md) var(--space-md) 0; }
   .buy { margin-inline: calc(var(--space-md) * -1); padding: var(--space-sm) var(--space-md); }
   .hint, .fit-badge { display: none; }
-  .views button { padding: 0 var(--space-sm); }
+  .views { flex-wrap: nowrap; }
+  .views button { min-height: var(--control-h); padding: 0 var(--space-sm); }
   .brand-tl img { height: 48px; }
+  .crumbs select { min-height: var(--control-h); }
+  .icon-btn, .chip, .btn2, .presets button, .dlg .row .cta { min-height: var(--control-h); }
+  .opt { padding-block: var(--space-sm); }
+  .opt input { width: 22px; height: 22px; }
+  .qty input { min-height: var(--control-h); }
+  .buy { padding-bottom: max(var(--space-sm), env(safe-area-inset-bottom)); }
+  .toast { bottom: calc(var(--space-3xl) + env(safe-area-inset-bottom)); width: max-content; max-width: calc(100% - var(--space-xl)); text-align: center; }
+  .chip, .part, .color, .cta, .opt, .views button, .icon-btn, .qty button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 }
+@media (max-width: 40rem) {
+  .intro-in { padding-block: var(--space-sm) var(--space-md); }
+  .intro-top .cdl { height: 44px; }
+  .intro-guts img { height: 24px; }
+  .intro-hero { gap: var(--space-sm); padding-block: var(--space-sm); align-content: start; }
+  .intro h1 { font-size: var(--text-display-s); max-width: none; }
+  .intro .lead { font-size: var(--text-md); }
+  .quick { padding: var(--space-md); gap: var(--space-sm); }
+  .quick-label { display: none; }
+  .quick-makes { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--space-md) * -1); padding-inline: var(--space-md); scrollbar-width: none; }
+  .quick-makes .chip { flex: none; }
+  .palette { gap: var(--space-2xs); }
+  dialog { width: calc(100% - var(--space-lg)); }
+  .dlg { padding: var(--space-md); }
+  .dlg-total { flex-wrap: wrap; gap: var(--space-2xs) var(--space-sm); font-size: var(--text-md); }
+  .dlg .row { justify-content: stretch; }
+  .dlg .row > * { flex: 1 1 auto; padding-inline: var(--space-sm); }
+  .dlg .row .cta { order: -1; flex-basis: 100%; }
+  .crumbs { font-size: var(--text-md); flex-wrap: nowrap; }
+  .crumbs select { min-width: 0; max-width: 42%; }
+}
+@media (max-width: 23rem) {
+  .intro h1 { font-size: var(--text-xl); }
+  .intro .lead { font-size: var(--text-sm); }
+  #heroStage { height: calc(var(--vh, 1svh) * 24); }
+  .buy { gap: var(--space-sm); }
+  .buy .t { font-size: var(--text-lg); }
+  .buy .cta { padding: 0 var(--space-md); font-size: var(--text-md); }
+  .part { font-size: var(--text-sm); }
+  .crumbs { gap: var(--space-2xs); flex-wrap: wrap; }
+  .crumbs select { max-width: none; }
+  .product h1 { font-size: var(--text-xl); }
+  .views button { padding: 0 var(--space-xs); }
+}
+@media (max-width: 60rem) and (orientation: landscape) and (max-height: 32rem) {
+  .layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .viewer { height: calc(var(--vh, 1svh) * 100); border-bottom: 0; }
+  .views button { padding: 0 var(--space-xs); }
+  .layout, .intro-in { padding-left: max(var(--gutter-inset, 0px), env(safe-area-inset-left)); padding-right: max(var(--gutter-inset, 0px), env(safe-area-inset-right)); }
+  .intro-in { --gutter-inset: var(--gutter); }
+  .intro-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .intro-copy { display: grid; gap: var(--space-sm); }
+  .intro-in { padding-block: var(--space-sm); }
+  .intro-top .cdl { height: 36px; }
+  .intro-guts img { height: 20px; }
+  .intro-hero { padding-block: var(--space-xs); }
+  .intro h1 { font-size: var(--text-xl); max-width: none; }
+  .intro .lead, .quick-label { display: none; }
+  .quick { padding: var(--space-sm); gap: var(--space-xs); }
+  .quick-makes { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .quick-makes .chip { flex: none; }
+  .crumbs { font-size: var(--text-md); flex-wrap: nowrap; }
+  .crumbs select { min-width: 0; max-width: 42%; }
+  #heroStage { height: calc(var(--vh, 1svh) * 60); }
+}
+@media (hover: none) { .color:hover { transform: none; } }
 </style>
-<script>try { if (/(^#|&)mk=/.test(location.hash)) document.documentElement.classList.add('has-design'); } catch (e) {}</script>
+<script>try { if (/(^#|&)mk=/.test(location.hash)) document.documentElement.classList.add('has-design'); } catch (e) {}
+// Phones: the address bar slides while scrolling and changes the window height. Sizes use this locked unit, which only follows rotation.
+(function () { var w = 0, set = function () { if (innerWidth === w) return; w = innerWidth; document.documentElement.style.setProperty('--vh', innerHeight / 100 + 'px'); }; set(); addEventListener('resize', set); })();</script>
 </head>
 <body>
 
@@ -414,6 +483,7 @@ dialog::backdrop { background: var(--color-scrim); }
   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
 } }
 </script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js">
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -923,8 +993,9 @@ function decal(hit, xDir, size, mat, target = SEAT.mesh) {
 
 /* ============================ SCENE ============================ */
 const stage = document.getElementById('stage');
-const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const PHONE = matchMedia('(pointer: coarse)').matches;      // touch device: lighter 3D scene, and vertical swipes scroll the page
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, PHONE ? 1.75 : 2));
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.0;
 stage.appendChild(renderer.domElement);
@@ -934,9 +1005,22 @@ const camera = new THREE.PerspectiveCamera(32, 1, 0.05, 3000);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true; controls.minDistance = 0.45; controls.maxDistance = 7; controls.maxPolarAngle = Math.PI * 0.53;
 controls.autoRotateSpeed = 1.4;
+if (PHONE) {   // swipe up/down scrolls the page, sideways turns the bike, pinch zooms
+  const el = renderer.domElement; el.style.touchAction = 'pan-y';
+  controls._rotateUp = () => {};               // a scroll must never tilt the bike (the view buttons change the angle)
+  let held = null;
+  el.addEventListener('pointerdown', e => {
+    if (e.isPrimary) held = { p: camera.position.clone(), t: controls.target.clone(), tween, on: document.querySelector('#views .on') };
+  }, true);
+  el.addEventListener('pointercancel', () => {   // the browser took the gesture over as a scroll: undo what it nudged
+    if (!held) return;
+    controls.enableDamping = false; controls.update(); controls.enableDamping = true;
+    camera.position.copy(held.p); controls.target.copy(held.t); tween = held.tween; held.on?.classList.add('on'); held = null;
+  });
+}
 
 const sun = new THREE.DirectionalLight(0xffe9cc, 2.6); sun.castShadow = true;
-sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -1.8, right: 1.8, top: 1.8, bottom: -1.8, near: 0.5, far: 9 });
+sun.shadow.mapSize.setScalar(PHONE ? 1024 : 2048); Object.assign(sun.shadow.camera, { left: -1.8, right: 1.8, top: 1.8, bottom: -1.8, near: 0.5, far: 9 });
 sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.01; scene.add(sun);
 scene.add(new THREE.HemisphereLight(0xbcd6f5, 0xc99a62, 0.35));
 
@@ -980,7 +1064,7 @@ function duneHeight(x, z) {
   return h + 0.06 * fbm(x * 0.4, z * 0.4, 2) * smooth(1.5, 6, r);    // soft undulation near the bike
 }
 const ground = new THREE.Group(); scene.add(ground);     // the desert floor; turns slowly
-const terrainGeo = new THREE.PlaneGeometry(420, 420, 340, 340); terrainGeo.rotateX(-Math.PI / 2);
+const terrainGeo = new THREE.PlaneGeometry(420, 420, PHONE ? 200 : 340, PHONE ? 200 : 340); terrainGeo.rotateX(-Math.PI / 2);
 { const p = terrainGeo.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, duneHeight(p.getX(i), p.getZ(i))); terrainGeo.computeVertexNormals(); }
 const SAND_U = { uRotY: { value: 0 }, uLight: { value: new THREE.Color('#ecc48a') }, uDark: { value: new THREE.Color('#cb8f52') }, uWarm: { value: new THREE.Color('#d8975a') } };
 const sandMat = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.93, metalness: 0 });
@@ -1052,13 +1136,19 @@ controls.addEventListener('start', () => { tween = null; document.querySelectorA
 
 function resize() {
   const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
+  const size = renderer.getSize(new THREE.Vector2()); if (size.x === w && size.y === h) return;
   renderer.setSize(w, h, false); camera.aspect = w / h;
   camera.fov = w / h < 1 ? 44 : 32; camera.updateProjectionMatrix();
+  if (bikeRoot) renderer.render(scene, camera);   // resizing erases the canvas: redraw before the browser paints it blank
 }
-new ResizeObserver(resize).observe(stage); resize();
 
+
+let bikeRoot = null, loadToken = 0;
+new ResizeObserver(resize).observe(stage); resize();
+renderer.shadowMap.autoUpdate = false;          // the bike and sun never move: shadows are redrawn only when the model changes
 let lastFrame = performance.now();
 renderer.setAnimationLoop(now => {
+  if (document.hidden || $('#dlg').open) { lastFrame = now; return; }
   if (intro.open) { renderHero(now); lastFrame = now; return; }
   if (!REDUCED.matches) ground.rotation.y += Math.min(0.1, (now - lastFrame) / 1000) * DESERT_SPEED; lastFrame = now; SAND_U.uRotY.value = ground.rotation.y;
   if (tween) {
@@ -1071,7 +1161,6 @@ renderer.setAnimationLoop(now => {
 
 const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
 const bundles = {};       // make -> promise of { root, seatGeo, box }, prepared once per make
-let bikeRoot = null, loadToken = 0;
 const loadingEl = document.getElementById('loading');
 async function prepareBike(make) {
   const cfg = CONFIG.bikes[make];
@@ -1211,7 +1300,7 @@ function syncUI() {
 }
 function unitPrice() { return quote({ ...state, qty: 1 }).unit; }
 function update({ geo = false, colors = false } = {}) {
-  if (geo) rebuildSeat();
+  if (geo) { rebuildSeat(); renderer.shadowMap.needsUpdate = true; }
   if (colors) applyAllColors();
   syncUI();
 }
@@ -1275,7 +1364,7 @@ function checkout() {
   $('#dlgTotal').textContent = money(quote(order).total) + (CONFIG.shipping ? '' : ', free shipping');
   const note = $('#dlgNote'); note.classList.remove('err'); note.textContent = 'Shipping address and payment are taken securely by Stripe on the next page.';
   $('#payBtn').disabled = false; $('#payBtn').textContent = 'Checkout';
-  $('#dlg').showModal();
+  $('#dlg').showModal(); $('#dlg').scrollTop = 0;
 }
 async function pay() {
   const btn = $('#payBtn'), note = $('#dlgNote');
@@ -1304,7 +1393,7 @@ function setMake(make) {
 const intro = { open: false, renderer: null, scene: null, camera: null, t0: 0 };
 function initHero() {
   const r = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 1.05;
+  r.setPixelRatio(Math.min(devicePixelRatio, PHONE ? 1.75 : 2)); r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 1.05;
   const s = new THREE.Scene();
   s.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture; s.environmentIntensity = 0.55;
   const key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(1.5, 3, 2); s.add(key);
@@ -1318,11 +1407,11 @@ function renderHero(now) {
   const host = $('#heroStage'), w = host.clientWidth, h = host.clientHeight;
   if (!SEAT.mesh || !w) return;
   const { renderer: r, scene: s, camera: cam } = intro;
-  if (r.domElement.width !== Math.round(w * r.getPixelRatio()) || r.domElement.height !== Math.round(h * r.getPixelRatio())) { r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+  if (r.domElement.width !== Math.floor(w * r.getPixelRatio()) || r.domElement.height !== Math.floor(h * r.getPixelRatio())) { r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
   heroBox.setFromObject(SEAT.mesh).getCenter(heroC);
   // seen from the left and a little behind, so it lies diagonally: rear low-left, nose up-right; sways gently
   const L = SEAT.z0 - SEAT.z1, a = 0.42 + (REDUCED.matches ? 0 : Math.sin((now - intro.t0) / 3800) * 0.22);
-  const d = L * (cam.aspect < 1.2 ? 1.9 : 1.3) * (w < 600 ? 1.3 : 1);   // phones: step back so the whole seat fits
+  const d = L * (cam.aspect < 1.2 ? 1.9 : 1.3) * (w < 600 ? (cam.aspect > 1.4 ? 1.02 : 1.3) : 1);   // phones: step back so the whole seat fits
   cam.position.set(heroC.x - Math.cos(a) * d, heroC.y + d * 0.62, heroC.z - Math.sin(a) * d);
   cam.lookAt(heroC.x, heroC.y - L * 0.04, heroC.z);
   s.add(SEAT.mesh); s.add(extras);                      // borrow the seat for this frame...
